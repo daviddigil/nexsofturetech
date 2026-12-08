@@ -1,7 +1,7 @@
-// Builds the static site into out/.
-// Some hosts (including Hostinger's Next.js build) inject settings that override
-// next.config.mjs, e.g. a build "adapter", so `output: "export"` is ignored and
-// out/ is never written. Strip those overrides, then verify the export happened.
+// Builds the static site into out/ and fails with diagnostics if no export was written.
+// Note: a host that treats this as a Next.js *server* app (Hostinger's "Next.js"
+// application type) rewrites next.config.mjs to `output: "standalone"`, which cancels
+// the export. Deploy it as a static front-end app instead (see docs/DEPLOY-HOSTINGER.md).
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
